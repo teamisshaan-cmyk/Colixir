@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { CheckCircle2, Leaf, Shield, HeartPulse, Check, ChevronDown, ArrowRight, Droplets, Activity, Sparkles, ChevronLeft, ChevronRight, AlertCircle, Frown, Flame, Wind, ZapOff } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { CheckCircle2, Leaf, Shield, HeartPulse, Check, ChevronDown, ArrowRight, Droplets, Activity, Sparkles, ChevronLeft, ChevronRight, AlertCircle, Frown, Flame, Wind, ZapOff, Package, Coffee, Smile } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Box3D from './components/Box3D';
 const t = {
   en: {
@@ -48,11 +48,70 @@ const t = {
     backToTop: "Back to Top",
     mechTitle: <><span className="text-green">How</span> <span className="text-blue">Colixir</span> <span className="text-green">Works</span></>,
     mechSteps: [
-      { id: 1, title: "1. Gentle Neutralization", desc: "Upon ingestion, the mild antacid buffer neutralizes excess stomach acid, creating an optimal environment for digestion and preventing irritation." },
-      { id: 2, title: "2. Natural Hydration", desc: "As it reaches the intestines, premium plant-based fibers absorb water to form a soothing, gel-like mucilage that softens the stool." },
-      { id: 3, title: "3. Motility Activation", desc: "Specialized Ayurvedic botanicals gently stimulate the intestinal walls, encouraging natural contractions without harsh cramping." },
-      { id: 4, title: "4. Smooth Elimination", desc: "The softened, bulky stool moves predictably through the colon, resulting in comfortable, effortless, and regular bowel movements." }
-    ]
+      { id: 1, title: "1. Gentle Neutralization", desc: "Sajjikshar enhances the alkalinity in the digestive tract, helping increase the pH, which promotes smoother bowel movements and reduces constipation symptoms." },
+      { id: 2, title: "2. Natural Hydration", desc: "Isapgol provides fiber, which absorbs water and adds bulk to the stool, softening it for easier passage." },
+      { id: 3, title: "3. Motility Activation", desc: "Scammony and Haritaki act as natural purgatives, stimulating bowel movements and enhancing peristalsis." },
+      { id: 4, title: "4. Smooth Elimination", desc: "Together, these ingredients combine bulk-forming, purgative, and stimulant actions to relieve constipation by improving stool consistency." }
+    ],
+    ingredientSlides: [
+      {
+        name: "Isapgol Powder (95%) (Plantago ovata)",
+        image: "/plantago_ovata.webp",
+        description: "Isapgol Powder contains high fiber content, which absorbs water and forms a gel-like substance, softening stools and easing their passage. It acts as a bulk-forming laxative, promoting regular bowel movements and alleviating constipation. Additionally, it improves gut health by enhancing peristalsis and increasing stool volume."
+      },
+      {
+        name: "Scammony extract (Convolvulus scammonia)",
+        image: "/convolvulus_scammonia.webp",
+        description: "Scammony extract have strong purgative properties. It stimulates bowel movements by irritating the intestinal mucosa, thereby promoting peristalsis. Scammony also helps in relieving chronic constipation by accelerating stool transit through the intestines."
+      },
+      {
+        name: "Haritaki extract (Terminalia chebula)",
+        image: "/terminalia_chebula.avif",
+        description: "Haritaki extract have mild laxative and digestive-stimulant properties. It promotes regular bowel movements by enhancing peristalsis and softening stools. Additionally, Haritaki helps detoxify the digestive system, improve gut health, and alleviate constipation, while also supporting overall gastrointestinal function."
+      },
+      {
+        name: "Sajjikshar (Sodium Carbonate)",
+        image: "/Sodium_Carbonate.jpg",
+        description: "Sajjikshar have alkalizing and digestive-stimulant properties. It helps by neutralizing excess stomach acid, improving the pH balance in the intestines, and promoting smoother bowel movements. Additionally, it aids in relieving constipation by softening stools and enhancing the effectiveness of other laxative ingredients."
+      }
+    ],
+    usageTitle: <><span className="text-green">Usage of</span> <span className="text-blue">Colixir</span></>,
+    usageTabs: ["Indications", "Dosage & Administration", "Safety & Precautions"],
+    usageData: {
+      indications: {
+        title: "Indications for use",
+        points: [
+          { title: "Chronic Constipation", desc: "For the symptomatic treatment of prolonged or recurring difficulty in bowel movements." },
+          { title: "Irregular Bowel Habits", desc: "Indicated for patients experiencing infrequent or unpredictable bowel movements to restore natural rhythm." },
+          { title: "Stool Hardness", desc: "For the softening of dry, hard stools to facilitate easier and less painful passing." },
+          { title: "Digestive Discomfort", desc: "For the relief of abdominal bloating, heaviness, and discomfort associated with constipation." }
+        ]
+      },
+      dosage: {
+        title: "Dosage (Posology) and method of administration",
+        dosageText: "1 sachet twice a day preferably before meals.",
+        methodTitle: "Method of Administration",
+        methodSteps: [
+          "Empty 1 sachet into a glass of warm or cold water.",
+          "Stir thoroughly until the contents are completely dissolved.",
+          "Drink immediately, preferably before meals, for optimal relief."
+        ]
+      },
+      safety: {
+        contraindications: {
+          title: "Contraindications",
+          content: "Although this herbal formula is well tolerated and COLIXIR is fairly safe, allergic reactions are possible in case of overdose. Do not take COLIXIR if you are allergic to any of its components."
+        },
+        precautions: {
+          title: "Precautions",
+          content: "The drug should be kept out of the reach of children and should not be used after the expiration date. Consult a healthcare provider if you are pregnant, nursing, or have pre-existing conditions before using this product."
+        },
+        overdose: {
+          title: "Overdose",
+          content: "Overdose of COLIXIR can lead to diarrhea, abdominal cramps, electrolyte imbalance, and dehydration. Treatment involves discontinuing use, rehydration, and, if necessary, electrolyte replacement. In severe cases, medical attention may be required to manage symptoms and prevent complications."
+        }
+      }
+    }
   },
   ru: {
     heroPill: "МЯГКОЕ ОБЛЕГЧЕНИЕ. ЕСТЕСТВЕННЫЙ КОМФОРТ.",
@@ -99,11 +158,70 @@ const t = {
     backToTop: "Наверх",
     mechTitle: <><span className="text-green">Как работает</span> <span className="text-blue">Коликсир</span></>,
     mechSteps: [
-      { id: 1, title: "1. Мягкая Нейтрализация", desc: "После приема мягкий антацидный буфер нейтрализует избыточную кислотность желудка, создавая оптимальную среду для пищеварения." },
-      { id: 2, title: "2. Естественное Увлажнение", desc: "Попадая в кишечник, растительные волокна впитывают воду, образуя успокаивающий гель, который размягчает стул." },
-      { id: 3, title: "3. Активация Моторики", desc: "Специальные аюрведические травы мягко стимулируют стенки кишечника, способствуя естественным сокращениям без спазмов." },
-      { id: 4, title: "4. Комфортное Опорожнение", desc: "Размягченный и объемный стул предсказуемо продвигается по толстой кишке, обеспечивая комфортное и регулярное опорожнение." }
-    ]
+      { id: 1, title: "1. Мягкая Нейтрализация", desc: "Саджикшар (Sajjikshar) повышает щелочность и уровень pH в пищеварительном тракте, способствуя более легкому опорожнению кишечника и уменьшая симптомы запора." },
+      { id: 2, title: "2. Естественное Увлажнение", desc: "Исабгол (Isapgol) является источником клетчатки, которая впитывает воду и увеличивает объем стула, размягчая его для более легкого прохождения." },
+      { id: 3, title: "3. Активация Моторики", desc: "Скаммоний и Харитаки действуют как натуральные слабительные средства, стимулируя работу кишечника и усиливая перистальтику." },
+      { id: 4, title: "4. Комфортное Опорожнение", desc: "Вместе эти ингредиенты сочетают в себе увеличивающее объем, слабительное и стимулирующее действие для облегчения запоров и улучшения консистенции стула." }
+    ],
+    ingredientSlides: [
+      {
+        name: "Исабгол (95%) (Plantago ovata)",
+        image: "/plantago_ovata.webp",
+        description: "Исабгол содержит большое количество клетчатки, которая впитывает воду и образует гелеобразное вещество, размягчая стул и облегчая его прохождение. Он действует как увеличивающее объем слабительное, способствуя регулярному опорожнению кишечника и облегчая запоры. Кроме того, он улучшает здоровье кишечника за счет усиления перистальтики и увеличения объема стула."
+      },
+      {
+        name: "Экстракт скаммония (Convolvulus scammonia)",
+        image: "/convolvulus_scammonia.webp",
+        description: "Экстракт скаммония обладает сильным слабительным действием. Он стимулирует опорожнение кишечника, раздражая слизистую оболочку, тем самым способствуя перистальтике. Скаммоний также помогает при хронических запорах, ускоряя прохождение стула по кишечнику."
+      },
+      {
+        name: "Экстракт харитаки (Terminalia chebula)",
+        image: "/terminalia_chebula.avif",
+        description: "Экстракт харитаки обладает мягким слабительным и стимулирующим пищеварение действием. Он способствует регулярному опорожнению кишечника, усиливая перистальтику и размягчая стул. Кроме того, харитаки помогает детоксикации пищеварительной системы, улучшает здоровье кишечника и облегчает запоры."
+      },
+      {
+        name: "Саджикшар (Карбонат натрия)",
+        image: "/Sodium_Carbonate.jpg",
+        description: "Саджикшар обладает подщелачивающими и стимулирующими пищеварение свойствами. Он помогает нейтрализовать избыток желудочной кислоты, улучшая кислотно-щелочной баланс в кишечнике и способствуя более легкому опорожнению. Кроме того, он помогает избавиться от запоров, размягчая стул и повышая эффективность других слабительных ингредиентов."
+      }
+    ],
+    usageTitle: <><span className="text-green">Применение</span> <span className="text-blue">Коликсира</span></>,
+    usageTabs: ["Показания", "Дозировка и прием", "Меры предосторожности"],
+    usageData: {
+      indications: {
+        title: "Показания к применению",
+        points: [
+          { title: "Хронический запор", desc: "Для симптоматического лечения длительных или повторяющихся трудностей с опорожнением кишечника." },
+          { title: "Нерегулярный стул", desc: "Показан пациентам с редким или непредсказуемым стулом для восстановления естественного ритма." },
+          { title: "Твердость стула", desc: "Для размягчения сухого, твердого стула с целью облегчения и уменьшения болезненности дефекации." },
+          { title: "Дискомфорт пищеварения", desc: "Для облегчения вздутия живота, тяжести и дискомфорта, связанных с запорами." }
+        ]
+      },
+      dosage: {
+        title: "Дозировка и способ применения",
+        dosageText: "По 1 саше два раза в день, желательно перед едой.",
+        methodTitle: "Способ применения",
+        methodSteps: [
+          "Высыпьте 1 саше в стакан теплой или холодной воды.",
+          "Тщательно перемешайте до полного растворения содержимого.",
+          "Выпейте немедленно, желательно перед едой, для оптимального облегчения."
+        ]
+      },
+      safety: {
+        contraindications: {
+          title: "Противопоказания",
+          content: "Хотя эта травяная формула хорошо переносится и Коликсир достаточно безопасен, в случае передозировки возможны аллергические реакции. Не принимайте Коликсир, если у вас аллергия на любой из его компонентов."
+        },
+        precautions: {
+          title: "Меры предосторожности",
+          content: "Хранить в недоступном для детей месте. Не использовать после истечения срока годности. Проконсультируйтесь с врачом, если вы беременны, кормите грудью или имеете сопутствующие заболевания перед использованием этого продукта."
+        },
+        overdose: {
+          title: "Передозировка",
+          content: "Передозировка Коликсира может привести к диарее, спазмам в животе, дисбалансу электролитов и обезвоживанию. Лечение включает прекращение приема, регидратацию и, при необходимости, восполнение электролитов. В тяжелых случаях может потребоваться медицинская помощь."
+        }
+      }
+    }
   }
 };
 
@@ -115,6 +233,10 @@ function App() {
 
   const [currentSection, setCurrentSection] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
+  const [activeIngredient, setActiveIngredient] = useState(0);
+  const [activeUsageTab, setActiveUsageTab] = useState(0);
+  const [productImageIndex, setProductImageIndex] = useState(0);
+  const [zoomedImage, setZoomedImage] = useState(null);
   const [is3DExpanded, setIs3DExpanded] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const isScrolling = useRef(false);
@@ -130,7 +252,7 @@ function App() {
   const handleScroll = useCallback((direction) => {
     if (isScrolling.current) return;
 
-    if (direction === 'down' && currentSection < 5) {
+    if (direction === 'down' && currentSection < 7) {
       isScrolling.current = true;
       setCurrentSection(prev => prev + 1);
     } else if (direction === 'up' && currentSection > 0) {
@@ -223,7 +345,22 @@ function App() {
   const composition = t[lang].composition;
 
   return (
-    <div className={`app-wrapper lang-${lang}`}>
+    <>
+      <AnimatePresence>
+        {zoomedImage && (
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomedImage(null)}
+            style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: 'rgba(0,0,0,0.85)', zIndex: 99999, display: 'flex', justifyContent: 'center', alignItems: 'center', cursor: 'zoom-out' }}
+          >
+            <img src={zoomedImage} alt="Zoomed" style={{ maxWidth: '90%', maxHeight: '90%', objectFit: 'contain' }} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className={`app-wrapper lang-${lang}`}>
       <header className="header-fixed">
         <div className="container header-content">
           <div className="logo">
@@ -477,45 +614,297 @@ function App() {
                 ))}
               </div>
             </div>
-            <div className="composition-3d">
-              <Box3D onExpand={(expanded) => setIs3DExpanded(expanded)} />
+            <div className="composition-slideshow">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeIngredient}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ duration: 0.4 }}
+                  className="ingredient-slide"
+                >
+                  <img src={t[lang].ingredientSlides[activeIngredient].image} alt={t[lang].ingredientSlides[activeIngredient].name} className="ingredient-img" />
+                  <h4>{t[lang].ingredientSlides[activeIngredient].name}</h4>
+                  <p>{t[lang].ingredientSlides[activeIngredient].description}</p>
+                </motion.div>
+              </AnimatePresence>
+              <div className="slideshow-controls">
+                <button onClick={() => setActiveIngredient(prev => (prev === 0 ? t[lang].ingredientSlides.length - 1 : prev - 1))} className="slide-btn">
+                  <ChevronLeft size={20} />
+                </button>
+                <div className="slide-dots">
+                  {t[lang].ingredientSlides.map((_, i) => (
+                    <div key={i} className={`slide-dot ${i === activeIngredient ? 'active' : ''}`} onClick={() => setActiveIngredient(i)} />
+                  ))}
+                </div>
+                <button onClick={() => setActiveIngredient(prev => (prev === t[lang].ingredientSlides.length - 1 ? 0 : prev + 1))} className="slide-btn">
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Usage Section */}
+      <section className="snap-section usage-wrap">
+        <motion.div
+          className="container usage-content"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          viewport={{ amount: 0.3 }}
+        >
+          <h2 className="section-title text-center" style={{ marginBottom: '30px' }}>
+             {t[lang].usageTitle}
+          </h2>
+          <div className="usage-tabs">
+            {t[lang].usageTabs.map((tab, idx) => (
+              <button 
+                key={idx} 
+                className={`usage-tab-btn ${activeUsageTab === idx ? 'active' : ''}`}
+                onClick={() => setActiveUsageTab(idx)}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+          <div className="usage-tab-content">
+            <AnimatePresence mode="wait">
+              {activeUsageTab === 0 && (
+                <motion.div
+                  key="indications"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="usage-card aesthetic-card"
+                >
+                  <div className="indications-grid">
+                    {t[lang].usageData.indications.points.map((point, idx) => {
+                      const icons = [<CheckCircle2 size={24}/>, <Activity size={24}/>, <Leaf size={24}/>, <Shield size={24}/>];
+                      return (
+                        <div className="indication-item" key={idx}>
+                          <div className="indication-icon text-green">{icons[idx]}</div>
+                          <div>
+                            <h4>{point.title}</h4>
+                            <p>{point.desc}</p>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </motion.div>
+              )}
+              {activeUsageTab === 1 && (
+                <motion.div
+                  key="dosage"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="usage-card aesthetic-card"
+                >
+                  <div className="dosage-section" style={{marginBottom: '35px'}}>
+                    <h3 className="subcard-title small-title">Dosage</h3>
+                    <div className="dosage-highlight-box compact" style={{marginBottom: 0}}>
+                      <CheckCircle2 size={20} className="text-green" />
+                      <p className="dosage-highlight">{t[lang].usageData.dosage.dosageText}</p>
+                    </div>
+                  </div>
+                  <div className="method-section">
+                    <h3 className="subcard-title small-title">{t[lang].usageData.dosage.methodTitle}</h3>
+                    <div className="method-steps-grid">
+                      {t[lang].usageData.dosage.methodSteps.map((step, idx) => {
+                        return (
+                          <div className="method-step-card" key={idx}>
+                            <div className="step-number-circle">{idx + 1}</div>
+                            <p>{step}</p>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+              {activeUsageTab === 2 && (
+                <motion.div
+                  key="safety"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="usage-card aesthetic-card safety-card-wide"
+                >
+                  <div className="safety-section">
+                    <h3 className="subcard-title small-title" style={{marginBottom: '8px'}}>
+                      {t[lang].usageData.safety.contraindications.title}
+                    </h3>
+                    <p className="aesthetic-card-text" style={{marginBottom: '15px', color: '#1e293b'}}>
+                      {t[lang].usageData.safety.contraindications.content}
+                    </p>
+                  </div>
+                  
+                  <div className="safety-section">
+                    <h3 className="subcard-title small-title" style={{marginBottom: '8px'}}>
+                      {t[lang].usageData.safety.precautions.title}
+                    </h3>
+                    <p className="aesthetic-card-text" style={{marginBottom: '15px', backgroundColor: '#fefce8', padding: '10px 15px', borderRadius: '8px', borderLeft: '4px solid #facc15', color: '#1e293b'}}>
+                      {t[lang].usageData.safety.precautions.content}
+                    </p>
+                  </div>
+
+                  <div className="safety-section">
+                    <h3 className="subcard-title small-title" style={{marginBottom: '8px'}}>
+                      {t[lang].usageData.safety.overdose.title}
+                    </h3>
+                    <p className="aesthetic-card-text" style={{marginBottom: 0, backgroundColor: '#fef2f2', padding: '10px 15px', borderRadius: '8px', borderLeft: '4px solid #ef4444', color: '#1e293b'}}>
+                      {t[lang].usageData.safety.overdose.content}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Images Section */}
+      <section className="snap-section images-wrap">
+        <motion.div
+          className="container images-content"
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ amount: 0.3 }}
+        >
+          <h2 className="section-title text-center" style={{ marginBottom: '20px' }}>
+             <span className="text-green">{lang === 'en' ? 'Images of' : 'Изображения'}</span> <span className="text-blue">{lang === 'en' ? 'Colixir' : 'Коликсира'}</span>
+          </h2>
+          <div className="product-carousel-container" style={{ position: 'relative', width: '100%', maxWidth: '800px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <button 
+              className="carousel-control-btn left"
+              onClick={() => setProductImageIndex(prev => (prev === 0 ? 2 : prev - 1))}
+              style={{ position: 'absolute', left: '-50px', background: 'white', border: '1px solid #e2e8f0', borderRadius: '50%', width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10, boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}
+            >
+              <ChevronLeft size={24} className="text-blue" />
+            </button>
+
+            <div className="carousel-slide" style={{ width: '100%', height: '50vh', minHeight: '400px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+              <AnimatePresence mode="wait">
+                {productImageIndex === 0 && (
+                  <motion.div key="3d-box" initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.3 }} style={{ width: '100%', height: '100%' }}>
+                    <div className="images-3d-container" style={{ width: '100%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                      <Box3D onExpand={(expanded) => setIs3DExpanded(expanded)} />
+                    </div>
+                  </motion.div>
+                )}
+                {productImageIndex === 1 && (
+                  <motion.div key="open-box" initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.3 }} style={{ width: '100%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                    <img src="/open_box.png" alt="Open Box" onClick={() => setZoomedImage('/open_box.png')} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.1))', cursor: 'zoom-in' }} />
+                  </motion.div>
+                )}
+                {productImageIndex === 2 && (
+                  <motion.div key="sachet" initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.3 }} style={{ width: '100%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                    <img src="/sachet_image.png" alt="Sachet" onClick={() => setZoomedImage('/sachet_image.png')} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.1))', cursor: 'zoom-in' }} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <button 
+              className="carousel-control-btn right"
+              onClick={() => setProductImageIndex(prev => (prev === 2 ? 0 : prev + 1))}
+              style={{ position: 'absolute', right: '-50px', background: 'white', border: '1px solid #e2e8f0', borderRadius: '50%', width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10, boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}
+            >
+              <ChevronRight size={24} className="text-blue" />
+            </button>
+            
+            <div className="carousel-indicators" style={{ position: 'absolute', bottom: '-40px', display: 'flex', gap: '8px' }}>
+              {[0, 1, 2].map((idx) => (
+                <button 
+                  key={idx} 
+                  onClick={() => setProductImageIndex(idx)}
+                  style={{ width: idx === productImageIndex ? '24px' : '8px', height: '8px', borderRadius: '4px', background: idx === productImageIndex ? 'var(--primary-blue)' : '#cbd5e1', transition: 'all 0.3s', border: 'none', cursor: 'pointer' }}
+                />
+              ))}
             </div>
           </div>
         </motion.div>
       </section>
 
       {/* Punchline Section */}
-      <section className="snap-section punchline-section">
-        <motion.div
-          className="container punchline-content"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ amount: 0.3 }}
-        >
-          <h2 className="section-title" style={{ fontSize: '48px', marginBottom: '20px' }}>
-            {t[lang].punchlineTitle}
-          </h2>
-          <p className="punchline-desc" style={{ fontSize: '20px', color: '#666', marginBottom: '40px', maxWidth: '600px', margin: '0 auto 40px' }}>
-            {t[lang].punchlineDesc}
-          </p>
-          
-          <div className="punchline-actions" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
-            <button className="btn btn-primary" style={{ padding: '16px 48px', fontSize: '18px' }}>
-              {t[lang].buyBtn} <ArrowRight size={20} style={{ marginLeft: '10px' }} />
-            </button>
-            <button 
-              className="btn-back-to-top"
-              onClick={() => setCurrentSection(0)}
-            >
-              <ArrowRight size={20} style={{ transform: 'rotate(-90deg)', marginRight: '8px' }} />
-              {t[lang].backToTop}
-            </button>
+      <section className="snap-section punchline-section" style={{ position: 'relative', justifyContent: 'flex-end', overflow: 'hidden' }}>
+        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <motion.div
+            className="container punchline-content"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            viewport={{ amount: 0.3 }}
+          >
+            <h2 className="section-title" style={{ fontSize: '48px', marginBottom: '15px' }}>
+              {t[lang].punchlineTitle}
+            </h2>
+            <p className="punchline-desc" style={{ fontSize: '20px', color: '#666', maxWidth: '600px', margin: '0 auto 25px' }}>
+              {t[lang].punchlineDesc}
+            </p>
+            
+            <div className="punchline-actions" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
+              <button className="btn btn-primary" style={{ padding: '16px 48px', fontSize: '18px' }}>
+                {t[lang].buyBtn} <ArrowRight size={20} style={{ marginLeft: '10px' }} />
+              </button>
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="main-footer" style={{ width: '100%', background: 'linear-gradient(135deg, #0b3d91 0%, #0a2e6e 60%, #0b3d91 100%)', padding: '22px 30px', marginBottom: '70px', color: 'rgba(255,255,255,0.9)', display: 'flex', justifyContent: 'center', flexShrink: 0, borderTop: '3px solid var(--primary-green)', boxShadow: '0 -4px 20px rgba(46, 139, 87, 0.15)' }}>
+          <div style={{ width: '100%', maxWidth: '1200px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
+            
+            <div style={{ display: 'flex', gap: '50px', flexWrap: 'wrap', flex: 1 }}>
+              <div style={{ minWidth: '220px' }}>
+                <strong style={{ color: 'var(--primary-green)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--primary-green)', display: 'inline-block' }}></span>
+                  Manufactured By:
+                </strong>
+                <span style={{ lineHeight: '1.5', fontSize: '12.5px', opacity: 0.85 }}>
+                  Surya Herbal Limited<br/>
+                  C-33, Noida Rd, D Block, Sector 59,<br/>
+                  Noida, Uttar Pradesh 201301
+                </span>
+              </div>
+              <div style={{ minWidth: '220px' }}>
+                <strong style={{ color: 'var(--primary-green)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--primary-green)', display: 'inline-block' }}></span>
+                  Marketed By:
+                </strong>
+                <span style={{ lineHeight: '1.5', fontSize: '12.5px', opacity: 0.85 }}>
+                  Isshaan Healthcare Pvt Ltd<br/>
+                  510, 5th Floor, S G Shopping Mall, DC Chowk,<br/>
+                  Sector-9, Rohini, Delhi, India.
+                </span>
+              </div>
+            </div>
+
+            <div style={{ flexShrink: 0 }}>
+              <button 
+                onClick={() => setCurrentSection(0)}
+                style={{ backgroundColor: 'var(--primary-green)', color: 'white', border: '1px solid var(--primary-green)', padding: '10px 20px', borderRadius: '30px', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', transition: 'all 0.3s', fontWeight: 600, fontSize: '13px', boxShadow: '0 4px 12px rgba(46,139,87,0.3)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1fa855'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(46,139,87,0.4)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--primary-green)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(46,139,87,0.3)'; }}
+              >
+                <ArrowRight size={16} style={{ transform: 'rotate(-90deg)' }} />
+                {t[lang].backToTop}
+              </button>
+            </div>
+
           </div>
-        </motion.div>
+        </div>
       </section>
     </main>
-    </div>
+      </div>
+    </>
   );
 }
 
