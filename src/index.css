@@ -1449,6 +1449,14 @@ ul {
     grid-template-columns: 1fr !important;
     gap: 15px !important;
   }
+  .mechanism-layout {
+    flex-direction: column !important;
+    gap: 30px !important;
+  }
+  .mechanism-active-card {
+    min-height: auto !important;
+    padding: 20px !important;
+  }
   .usage-tabs {
     flex-direction: column !important;
     align-items: center !important;
